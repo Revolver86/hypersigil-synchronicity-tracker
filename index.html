@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYPERSIGIL SYNCHRONICITY TRACKER</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-overlay">
+        <div id="header">
+            <h1 class="glitch" data-text="HYPERSIGIL SYNCHRONICITY TRACKER">HYPERSIGIL SYNCHRONICITY TRACKER</h1>
+            <div id="controls">
+                <button id="add-entry-btn" class="ritual-btn">+ NEW HYPERSIGIL</button>
+                <button id="export-btn" class="ritual-btn">EXPORT DATA</button>
+                <button id="toggle-view-btn" class="ritual-btn">TOGGLE VIEW</button>
+            </div>
+        </div>
+
+        <!-- Add Entry Form -->
+        <div id="entry-form" class="hidden">
+            <div class="form-container">
+                <h2>LOG NEW HYPERSIGIL OPERATION</h2>
+                <form id="hypersigil-form">
+                    <div class="form-group">
+                        <label for="title">Hypersigil Title:</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="moon-phase">Moon Phase:</label>
+                        <select id="moon-phase" name="moonPhase">
+                            <option value="new">New Moon</option>
+                            <option value="waxing-crescent">Waxing Crescent</option>
+                            <option value="first-quarter">First Quarter</option>
+                            <option value="waxing-gibbous">Waxing Gibbous</option>
+                            <option value="full">Full Moon</option>
+                            <option value="waning-gibbous">Waning Gibbous</option>
+                            <option value="last-quarter">Last Quarter</option>
+                            <option value="waning-crescent">Waning Crescent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="celestial-objects">Celestial Objects/Phenomena:</label>
+                        <input type="text" id="celestial-objects" name="celestialObjects" placeholder="e.g., Mars retrograde, Venus conjunct">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="code-params">Code Parameters (JSON or text):</label>
+                        <textarea id="code-params" name="codeParams" rows="4" placeholder='{"frequency": 432, "iterations": 7, "seed": "ABRAXAS"}'></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="intention">Intention/Purpose:</label>
+                        <textarea id="intention" name="intention" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="external-events">External Events (48hr window):</label>
+                        <textarea id="external-events" name="externalEvents" rows="4" placeholder="Note synchronicities, manifestations, or unusual occurrences..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="ritual-btn">INSCRIBE</button>
+                        <button type="button" id="cancel-btn" class="ritual-btn secondary">CANCEL</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Detail View -->
+        <div id="detail-view" class="hidden">
+            <div class="detail-container">
+                <button id="close-detail" class="close-btn">×</button>
+                <div id="detail-content"></div>
+            </div>
+        </div>
+
+        <!-- Info Display -->
+        <div id="info-panel">
+            <div id="node-count">Nodes: <span id="count">0</span></div>
+            <div id="instructions">
+                ORBIT: Drag mouse | SELECT: Click node | ADD: Use form
+            </div>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>

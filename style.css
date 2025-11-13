@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #000000;
+    color: #FFD700;
+    overflow: hidden;
+}
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#ui-overlay * {
+    pointer-events: auto;
+}
+
+#header {
+    background: rgba(13, 40, 24, 0.9);
+    border-bottom: 2px solid #8B0000;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+}
+
+h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #8B0000;
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+    animation: glitch-anim 3s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #8B0000;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #0D2818;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-3 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 119px, 0); }
+    20% { clip: rect(79px, 9999px, 95px, 0); }
+    40% { clip: rect(21px, 9999px, 34px, 0); }
+    60% { clip: rect(58px, 9999px, 106px, 0); }
+    80% { clip: rect(36px, 9999px, 68px, 0); }
+    100% { clip: rect(61px, 9999px, 28px, 0); }
+}
+
+@keyframes glitch-anim-3 {
+    0% { clip: rect(46px, 9999px, 85px, 0); }
+    20% { clip: rect(23px, 9999px, 110px, 0); }
+    40% { clip: rect(82px, 9999px, 49px, 0); }
+    60% { clip: rect(15px, 9999px, 95px, 0); }
+    80% { clip: rect(71px, 9999px, 33px, 0); }
+    100% { clip: rect(55px, 9999px, 67px, 0); }
+}
+
+#controls {
+    display: flex;
+    gap: 15px;
+}
+
+.ritual-btn {
+    background: linear-gradient(135deg, #8B0000, #5a0000);
+    color: #FFD700;
+    border: 1px solid #FFD700;
+    padding: 10px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    text-shadow: 0 0 5px #000;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+.ritual-btn:hover {
+    background: linear-gradient(135deg, #a00000, #8B0000);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.ritual-btn.secondary {
+    background: linear-gradient(135deg, #0D2818, #061410);
+    border-color: #0D2818;
+}
+
+.ritual-btn.secondary:hover {
+    background: linear-gradient(135deg, #153828, #0D2818);
+}
+
+/* Form Styles */
+#entry-form, #detail-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+#entry-form.hidden, #detail-view.hidden {
+    display: none;
+}
+
+.form-container, .detail-container {
+    background: linear-gradient(135deg, #0D2818, #000000);
+    border: 2px solid #8B0000;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 40px rgba(139, 0, 0, 0.8), inset 0 0 40px rgba(13, 40, 24, 0.3);
+    animation: formAppear 0.3s ease-out;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.form-container h2, .detail-container h2 {
+    color: #FFD700;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #8B0000;
+    letter-spacing: 2px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #FFD700;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="datetime-local"],
+select,
+textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #0D2818;
+    color: #FFD700;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #8B0000;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* Detail View */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #FFD700;
+    font-size: 40px;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    color: #8B0000;
+    text-shadow: 0 0 10px #FFD700;
+    transform: rotate(90deg);
+}
+
+.detail-container {
+    position: relative;
+}
+
+#detail-content {
+    color: #FFD700;
+}
+
+#detail-content h3 {
+    color: #8B0000;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+#detail-content p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+#detail-content .sigil-preview {
+    text-align: center;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(139, 0, 0, 0.1);
+    border: 1px solid #8B0000;
+}
+
+/* Info Panel */
+#info-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(13, 40, 24, 0.9);
+    border: 1px solid #8B0000;
+    padding: 15px;
+    pointer-events: none;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+}
+
+#node-count {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #FFD700;
+}
+
+#node-count span {
+    color: #8B0000;
+    font-weight: bold;
+}
+
+#instructions {
+    font-size: 10px;
+    color: #0D2818;
+    filter: brightness(2);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8B0000;
+    border: 1px solid #FFD700;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a00000;
+}
+
+/* Canvas Positioning */
+canvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
